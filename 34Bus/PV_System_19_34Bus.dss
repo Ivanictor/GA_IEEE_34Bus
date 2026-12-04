@@ -1,0 +1,67 @@
+
+New XYcurve.TemperaturexFactor npts=4 xarray=[0 25 75 100] yarray=[1.2 1 0.8 0.6]  //Temperatura x Fator multiplicativo da potência
+New XYcurve.PowerInputxEfficiency npts=4 xarray=[0.1 0.2 0.4 1] yarray=[0.86 0.9 0.93 0.97] //Potência em pu
+
+New loadshape.Irrad1 npts=24 interval=1
+~ mult=[0.0 0.0 0.0 0.0 0.0 0.029172792843164663 0.16117416829745598 0.3630753033268102 0.5361006206318144 0.6546215040536763 0.7165885826111267 0.724251053955829 0.6796091081912218 0.58246352809617 0.4421567458764327 0.28023713167458764 0.10225429130556332 0.0008465194296896841 0.0 0.0 0.0 0.0 0.0 ]
+
+New Tshape.Temperature npts=24 interval=1
+~ temp=[25 25 25 25 25 25 25 25 35 40 45 50 60 60 55 40 35 30 25 25 25 25 25 25]
+
+New PVSystem.PV_1 phases=3 kv=4.16 bus1=890 pmpp=1954.0128365436865 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_2 phases=3 kv=24.9 bus1=844 pmpp=1758.540052817818 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_3 phases=1 kv=14.376 bus1=mid822.1 pmpp=586.203850963106 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_4 phases=1 kv=24.9 bus1=mid860.3.1 pmpp=477.60786000429005 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_5 phases=3 kv=24.9 bus1=848 pmpp=259.9153775861576 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_6 phases=3 kv=24.9 bus1=860 pmpp=259.9153775861576 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_7 phases=1 kv=24.9 bus1=mid836.3.1 pmpp=182.2267645963106 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_8 phases=1 kv=14.376 bus1=mid826.2 pmpp=173.53908531960533 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_9 phases=1 kv=14.376 bus1=mid820.1 pmpp=147.4760474894895 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_10 phases=1 kv=14.376 bus1=mid806.2 pmpp=130.10068893607894 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_11 phases=1 kv=24.9 bus1=mid836.1.2 pmpp=130.10068893607894 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_12 phases=1 kv=14.376 bus1=mid838.2 pmpp=121.41300965937366 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_13 phases=3 kv=24.9 bus1=840 pmpp=116.56866952052053 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_14 phases=1 kv=14.376 bus1=mid806.3 pmpp=108.38149074431574 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_15 phases=1 kv=24.9 bus1=830.3.1 pmpp=108.38149074431574 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_16 phases=1 kv=14.376 bus1=mid846.2 pmpp=108.38149074431574 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_17 phases=1 kv=14.376 bus1=mid848.2 pmpp=99.69381146761047 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_18 phases=1 kv=24.9 bus1=mid840.2.3 pmpp=95.34997182925783 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
+New PVSystem.PV_19 phases=1 kv=24.9 bus1=mid860.2.3 pmpp=86.66229255255256 temperature=25 pf=1
+~ %cutin=0.1 %cutout=0.1 effcurve=PowerInputxEfficiency P-tCurve=TemperaturexFactor Daily=Irrad1 Tdaily=Temperature
+
