@@ -133,7 +133,7 @@ melhor_fitness_pop = problem_mixed.melhor_fitness_pop
 medias_pop_converg = problem_mixed.medias_converg
 contador_converg = problem_mixed.contador_convergencia_pop
 
-BASE_DIR = Path(__file__).resolve()
+BASE_DIR = Path(__file__).resolve() / "IEEE34"
 PATH_CONVERGENCE = BASE_DIR 
 PATH_CONVERGENCE.mkdir(parents=True, exist_ok=True)
 

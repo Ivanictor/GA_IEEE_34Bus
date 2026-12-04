@@ -14,7 +14,7 @@ def initialize_opendss():
 
     BASE_DIR = Path(__file__).resolve().parent.parent
     
-    dss_file = BASE_DIR / "34Bus" / "Run_IEEE34Mod2.dss"
+    dss_file = BASE_DIR / "IEEE34"/ "34Bus" / "Run_IEEE34Mod2.dss"
     #dss_file = BASE_DIR / "Alim_Meia_Ponte_5_ORIGINAL" / "Master_DU01_2021126072_5002086_NTMBSR1PVTTR.dss"
 
 
@@ -27,13 +27,13 @@ def initialize_opendss():
 
     print("Criando os monitores...")
 
-    with open(BASE_DIR / "34Bus" / "Monitores.dss", "w", encoding="utf-8") as f:
+    with open(BASE_DIR / "IEEE34"/ "34Bus" / "Monitores.dss", "w", encoding="utf-8") as f:
         f.write("New monitor.feeder element=Line.L1  terminal=1 mode=1 ppolar=no")
 
         for trafo in trafo_df["name"]:
             f.write(f"\nNew monitor.{trafo} element=Transformer.{trafo} terminal=1 mode=1 ppolar=no")
 
-    dss.text(f"buscoords BusCoords.csv")
+    #dss.text(f"buscoords IEEE34_BusXY.csv")
 
     dss.text("set mode=daily")
     dss.text("set stepsize=1h")
@@ -102,7 +102,7 @@ def solve_circuit(
 
     BASE_DIR = Path(__file__).resolve().parent.parent
         
-    dss_file = BASE_DIR / "34Bus" / "Run_IEEE34Mod2.dss"
+    dss_file = BASE_DIR / "IEEE34"/ "34Bus" / "Run_IEEE34Mod2.dss"
     dss.text(f"compile [{dss_file}]")
     dss.text("Redirect Monitores.dss")
     
@@ -117,13 +117,13 @@ def solve_circuit(
         dss.text(f"New StorageController.SC_{i} element={element_type}.{element_name} terminal=1 modedis=peakShave elementList=[Battery_{i}]\n"
         f"~ MonPhase=AVG kwtarget=5 modecharge=peakShaveLow kwtargetLow=0\n\n")
     
-    dss.text(f"buscoords BusCoords.csv")
+    #dss.text(f"buscoords BusCoords.csv")
     
     dss.text("set mode=daily")
     dss.text("set stepsize=1h")
     dss.text("set number=48")
     dss.text("set maxcontroliter=200")
-    dss.text("set AllowForms=no")
+    #dss.text("set AllowForms=no")
     
     dss.solution.solve()
 
@@ -147,7 +147,6 @@ def solve_circuit(
 def decide_element(bus: str, buses_df: pd.DataFrame, trafo_df: pd.DataFrame, lines_df: pd.DataFrame) -> tuple:
     bus = bus.split(".")[0]
     elements_query = buses_df.query(f"name == '{bus}'")["all_pde_active_bus"].iloc[0]
-
     distance = 1e6
     for element in elements_query:
         element_type, element_name = element.split(".")

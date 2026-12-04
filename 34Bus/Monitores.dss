@@ -1,0 +1,9 @@
+New monitor.feeder element=Line.L1  terminal=1 mode=1 ppolar=no
+New monitor.subxf element=Transformer.subxf terminal=1 mode=1 ppolar=no
+New monitor.xfm1 element=Transformer.xfm1 terminal=1 mode=1 ppolar=no
+New monitor.reg1a element=Transformer.reg1a terminal=1 mode=1 ppolar=no
+New monitor.reg1b element=Transformer.reg1b terminal=1 mode=1 ppolar=no
+New monitor.reg1c element=Transformer.reg1c terminal=1 mode=1 ppolar=no
+New monitor.reg2a element=Transformer.reg2a terminal=1 mode=1 ppolar=no
+New monitor.reg2b element=Transformer.reg2b terminal=1 mode=1 ppolar=no
+New monitor.reg2c element=Transformer.reg2c terminal=1 mode=1 ppolar=no
