@@ -14,7 +14,7 @@ buses = buses_df["name"].unique().tolist()
 
 
 class MyMixedProblem(Problem):
-    def __init__(self, buses, k=3, max_power=1000.0):
+    def __init__(self, buses, k=3, max_power=2000.0):
         self.buses = buses
         self.k = k
 
@@ -51,17 +51,17 @@ class MyMixedProblem(Problem):
                 valor_fitness = 1e6
                 fitness.append(1e6)
             
-            #elif resultado > -60000:
-            #    valor_fitness = 1e6
-            #    fitness.append(1e6)
+            elif resultado > -6000:
+                valor_fitness = 1e6
+                fitness.append(1e6)
 
             #elif energy < 10000 or energy > 100000:
             #    valor_fitness = 1e6
             #    fitness.append(1e6)
 
-            #elif not converged:
-            #    valor_fitness = 1e6
-            #    fitness.append(1e6)
+            elif not converged:
+                valor_fitness = 1e6
+                fitness.append(1e6)
             
             else:
                 fitness.append(abs(resultado))
@@ -121,11 +121,11 @@ problem_mixed = MyMixedProblem(buses=buses, k=3, max_power=1000.0)
 
 algorithm_mixed = MixedVariableGA(pop_size=100, repair=UniqueBusRepair())
 
-res_mixed = minimize(problem_mixed, algorithm_mixed, get_termination("n_gen", 10), seed=1)
+res_mixed = minimize(problem_mixed, algorithm_mixed, get_termination("n_gen", 30), seed=1)
 
 best = res_mixed.X
-powers = [best[f"power_{i}"] for i in range(5)]
-bus_idx = [int(best[f"bus_{i}"]) for i in range(5)]
+powers = [best[f"power_{i}"] for i in range(3)]
+bus_idx = [int(best[f"bus_{i}"]) for i in range(3)]
 selected_buses = [buses[i] for i in bus_idx]
 
 medias_pop = problem_mixed.medias
@@ -133,8 +133,8 @@ melhor_fitness_pop = problem_mixed.melhor_fitness_pop
 medias_pop_converg = problem_mixed.medias_converg
 contador_converg = problem_mixed.contador_convergencia_pop
 
-BASE_DIR = Path(__file__).resolve() / "IEEE34"
-PATH_CONVERGENCE = BASE_DIR 
+BASE_DIR = Path(__file__).resolve().parent
+PATH_CONVERGENCE = BASE_DIR / "Convergence_data" / "ith_attempt"
 PATH_CONVERGENCE.mkdir(parents=True, exist_ok=True)
 
 with open(PATH_CONVERGENCE / "medias.pkl", "wb") as arquivo:

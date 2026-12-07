@@ -2,6 +2,7 @@ import py_dss_interface
 from py_dss_toolkit import dss_tools
 import pandas as pd
 from pathlib import Path
+import math
 
 solution_counter = 0
 
@@ -54,7 +55,7 @@ def initialize_opendss():
     trafo_df["bus_name"] = trafo_df["bus"].str.split(".").str[0]
     lines_df["bus_name"] = lines_df["bus1"].str.split(".").str[0]
 
-    buses_df = buses_df[["name", "distance", "all_pce_active_bus", "all_pde_active_bus"]]
+    buses_df = buses_df[["name", "kv_base", "distance", "all_pce_active_bus", "all_pde_active_bus"]]
 
     loads_df = loads_df[["name", "bus1"]]
 
@@ -123,7 +124,7 @@ def solve_circuit(
     dss.text("set stepsize=1h")
     dss.text("set number=48")
     dss.text("set maxcontroliter=200")
-    #dss.text("set AllowForms=no")
+    dss.text("set AllowForms=no")
     
     dss.solution.solve()
 
@@ -131,6 +132,9 @@ def solve_circuit(
         status_convergence = False
 
     if dss.solution.control_actions_done == 0:
+        status_convergence = False
+
+    if dss.solution.control_iterations == 200:
         status_convergence = False
 
     rpf, total = calc_separated_rpf(dss)
@@ -156,15 +160,7 @@ def decide_element(bus: str, buses_df: pd.DataFrame, trafo_df: pd.DataFrame, lin
 
             element_bus = segment_df["bus_name"].iloc[0]
             distance_bus = buses_df.query(f"name == '{element_bus}'")["distance"].iloc[0]
-
-            if "mt" in element_name:
-                kv = 13.8
-
-            elif "bt" in element_name:
-                kv = 0.38
-
-            else:
-                continue
+            kv = buses_df.query(f"name == '{element_bus}'")["kv_base"].iloc[0]*math.sqrt(3)
 
         elif element_type == "Transformer":
             element_bus = trafo_df.query(f"name == '{element_name}'")["bus_name"].iloc[0]
