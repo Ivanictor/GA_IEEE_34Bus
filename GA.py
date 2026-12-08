@@ -55,9 +55,9 @@ class MyMixedProblem(Problem):
                 valor_fitness = 1e6
                 fitness.append(1e6)
 
-            #elif energy < 10000 or energy > 100000:
-            #    valor_fitness = 1e6
-            #    fitness.append(1e6)
+            elif energy < 5000 or energy > 100000:
+                valor_fitness = 1e6
+                fitness.append(1e6)
 
             elif not converged:
                 valor_fitness = 1e6
