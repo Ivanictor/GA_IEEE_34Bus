@@ -93,13 +93,13 @@ class ProblemaMisto(Problem):
 
             powers = x[REAL_IDX].tolist()                 # 3 reais (0..max)
 
-            result, converged, energy = solve_circuit(dss, selected_buses, powers, trafo_df, buses_df, lines_df)
+            result, converged, energy, soc_break = solve_circuit(dss, selected_buses, powers, trafo_df, buses_df, lines_df)
 
             if result == 0 or np.isnan(result) or np.isinf(result):
                 valor_fitness = 1e6
                 fitness.append(1e6)
             
-            elif result > -6000: 
+            elif result > -150: 
                 valor_fitness = 1e6
                 fitness.append(1e6)
 
@@ -108,6 +108,10 @@ class ProblemaMisto(Problem):
                 fitness.append(1e6)
 
             elif not converged:
+                valor_fitness = 1e6
+                fitness.append(1e6)
+
+            elif soc_break:
                 valor_fitness = 1e6
                 fitness.append(1e6)
             
