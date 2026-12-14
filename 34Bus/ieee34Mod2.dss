@@ -155,6 +155,9 @@ New Loadshape.residencial npts=24 interval=1.0
 New Loadshape.industrial npts=24 interval=1.0
 ~ mult=(file=LOADSHAPE_INDUSTRIAL.csv)
 
+New Loadshape.comercial npts=24 interval=1.0
+~ mult=(file=LOADSHAPE_COMERCIAL.csv)
+
 New Loadshape.cargadiaria npts=24 interval=1
 ~ mult=[0.4 0 0 0 0 0.24 0.25 0 0 0 0.33 0.5 0.6 0.5 0.2 0 0.5 0.8 1 1 1 1 0.5 0.4]
 
@@ -162,47 +165,48 @@ New Loadshape.cargadiaria npts=24 interval=1
 
 ! Override Vminpu property to allow convergence at a lower per unit voltage.
 ! Define the daily load shape to the DSS default
-Load.s860.vminpu=0.85 daily=industrial
-Load.s840.vminpu=0.85 daily=industrial
-Load.s844.vminpu=0.85 daily=industrial
-Load.s848.vminpu=0.85 daily=industrial
-Load.s830a.vminpu=0.85 daily=industrial
-Load.s830b.vminpu=0.85 daily=industrial
-Load.s830c.vminpu=0.85 daily=industrial
-Load.s890.vminpu=0.85 daily=industrial
-Load.d802_806b.vminpu=0.85 daily=industrial
-Load.d802_806c.vminpu=0.85 daily=industrial
-Load.d808_810b.vminpu=0.85 daily=industrial
-Load.d818_820a.vminpu=0.85 daily=industrial
-Load.d820_822a.vminpu=0.85 daily=industrial
-Load.d816_824b.vminpu=0.85 daily=industrial
-Load.d824_826b.vminpu=0.85 daily=industrial
-Load.d824_828c.vminpu=0.85 daily=industrial
-Load.d828_830a.vminpu=0.85 daily=industrial
-Load.d854_856b.vminpu=0.85 daily=industrial
-Load.d832_858a.vminpu=0.85 daily=industrial
-Load.d832_858b.vminpu=0.85 daily=industrial
-Load.d832_858c.vminpu=0.85 daily=industrial
-Load.d858_864a.vminpu=0.85 daily=industrial
-Load.d858_834a.vminpu=0.85 daily=industrial
-Load.d858_834b.vminpu=0.85 daily=industrial
-Load.d858_834c.vminpu=0.85 daily=industrial
-Load.d834_860a.vminpu=0.85 daily=industrial
-Load.d834_860b.vminpu=0.85 daily=industrial
-Load.d834_860c.vminpu=0.85 daily=industrial
-Load.d860_836a.vminpu=0.85 daily=industrial
-Load.d860_836b.vminpu=0.85 daily=industrial
-Load.d860_836c.vminpu=0.85 daily=industrial
-Load.d836_840a.vminpu=0.85 daily=industrial
-Load.d836_840b.vminpu=0.85 daily=industrial
-Load.d862_838b.vminpu=0.85 daily=industrial
-Load.d842_844a.vminpu=0.85 daily=industrial
-Load.d844_846b.vminpu=0.85 daily=industrial
-Load.d844_846c.vminpu=0.85 daily=industrial
-Load.d846_848b.vminpu=0.85 daily=industrial
+Load.s860.vminpu=0.85 daily=comercial
+Load.s840.vminpu=0.85 daily=comercial
+Load.s844.vminpu=0.85 daily=comercial
+Load.s848.vminpu=0.85 daily=comercial
+Load.s830a.vminpu=0.85 daily=comercial
+Load.s830b.vminpu=0.85 daily=comercial
+Load.s830c.vminpu=0.85 daily=comercial
+Load.s890.vminpu=0.85 daily=comercial
+Load.d802_806b.vminpu=0.85 daily=comercial
+Load.d802_806c.vminpu=0.85 daily=comercial
+Load.d808_810b.vminpu=0.85 daily=comercial
+Load.d818_820a.vminpu=0.85 daily=comercial
+Load.d820_822a.vminpu=0.85 daily=comercial
+Load.d816_824b.vminpu=0.85 daily=comercial
+Load.d824_826b.vminpu=0.85 daily=comercial
+Load.d824_828c.vminpu=0.85 daily=comercial
+Load.d828_830a.vminpu=0.85 daily=comercial
+Load.d854_856b.vminpu=0.85 daily=comercial
+Load.d832_858a.vminpu=0.85 daily=comercial
+Load.d832_858b.vminpu=0.85 daily=comercial
+Load.d832_858c.vminpu=0.85 daily=comercial
+Load.d858_864a.vminpu=0.85 daily=comercial
+Load.d858_834a.vminpu=0.85 daily=comercial
+Load.d858_834b.vminpu=0.85 daily=comercial
+Load.d858_834c.vminpu=0.85 daily=comercial
+Load.d834_860a.vminpu=0.85 daily=comercial
+Load.d834_860b.vminpu=0.85 daily=comercial
+Load.d834_860c.vminpu=0.85 daily=comercial
+Load.d860_836a.vminpu=0.85 daily=comercial
+Load.d860_836b.vminpu=0.85 daily=comercial
+Load.d860_836c.vminpu=0.85 daily=comercial
+Load.d836_840a.vminpu=0.85 daily=comercial
+Load.d836_840b.vminpu=0.85 daily=comercial
+Load.d862_838b.vminpu=0.85 daily=comercial
+Load.d842_844a.vminpu=0.85 daily=comercial
+Load.d844_846b.vminpu=0.85 daily=comercial
+Load.d844_846c.vminpu=0.85 daily=comercial
+Load.d846_848b.vminpu=0.85 daily=comercial
 
 !Redirect PVSystem_34Bus.dss
-Redirect PV_System_19_34Bus.dss
+!Redirect PV_System_19_34Bus.dss
+Redirect PV_System_14_34Bus.dss
 
 ! Allow the DSS to estimate the voltage bases from this list
 Set VoltageBases = [69, 24.9, 4.16, 0.48]

@@ -40,6 +40,9 @@ def initialize_opendss():
     dss.text("set stepsize=1h")
     dss.text("set number=48")
 
+    dss.solution.solve()
+    dss.text("Interpolate")
+
     print("Carregando as cargas...")
     loads_df = dss_tools.model.loads_df
 

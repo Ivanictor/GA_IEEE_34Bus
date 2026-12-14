@@ -14,7 +14,7 @@ buses = buses_df["name"].unique().tolist()
 
 
 class MyMixedProblem(Problem):
-    def __init__(self, buses, k=3, max_power=2000.0):
+    def __init__(self, buses, k=3, max_power=1000.0):
         self.buses = buses
         self.k = k
 
@@ -55,7 +55,7 @@ class MyMixedProblem(Problem):
                 valor_fitness = 1e6
                 fitness.append(1e6)
 
-            elif energy < 5000 or energy > 100000:
+            elif energy < 3000 or energy > 100000:
                 valor_fitness = 1e6
                 fitness.append(1e6)
 
